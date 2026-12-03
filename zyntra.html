@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Zyntra — Premium Subscriptions, AI Credits, VPN & More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F2; --surface:#FFFFFF; --surface2:#EEF0E6; --ink:#0E1206; --muted:#5B6252; --line:#DFE3D3;
+  --accent:#7AB800; --accent-ink:#FFFFFF; --accent-soft:#EAF7C8; --lime:#D9FF4A; --dark:#0E1206;
+  --warn:#B45309; --warn-bg:#FEF3C7; --ok:#15803D; --ok-bg:#DCFCE7; --red:#B91C1C; --red-bg:#FEE2E2;
+  --wa:#128C4A; --wa-ink:#FFFFFF;
+  --src-e-bg:#DBEAFE; --src-e-ink:#1D4ED8; --src-b-bg:#FFEDD5; --src-b-ink:#9A3412;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B0E07; --surface:#151A0F; --surface2:#1C2313; --ink:#F2F5E9; --muted:#A8B09A; --line:#2A331E; --accent:#A3E635; --accent-ink:#0E1206; --accent-soft:#243312; --warn-bg:#3A2A05; --ok-bg:#12331C; --red-bg:#3A1212; --wa:#1FA855; --src-e-bg:#17293F; --src-e-ink:#93C5FD; --src-b-bg:#3A2410; --src-b-ink:#FDBA74; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:36px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:14px;padding:9px 12px;border-radius:999px}
+nav a:hover{background:var(--surface2)}
+/* hero */
+.hero{padding:34px 0 10px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero-main{background:var(--dark);color:#fff;border-radius:24px;padding:28px 26px;overflow:hidden;position:relative}
+.hero-main h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,5.2vw,58px);line-height:.95;letter-spacing:-.03em;margin:0 0 14px}
+.hero-main h1 em{font-style:normal;color:var(--lime)}
+.hero-main p{color:#CBD5B8;max-width:52ch;margin:0 0 18px;font-size:16px}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px}
+.hero-stats div b{display:block;font-size:20px;color:#fff}
+.hero-stats div span{font-size:12px;color:#9AA88A;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font-weight:800;font-size:14px;border:1px solid transparent;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn-lime{background:var(--lime);color:#0E1206}
+.btn-ghost{background:transparent;color:#fff;border-color:#3A4429}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-outline{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-wa{background:var(--wa);color:var(--wa-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.side-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.side-card h2{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.side-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.side-steps li{display:flex;gap:12px;align-items:flex-start}
+.side-steps b.num{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;color:var(--accent);line-height:1.2;flex-shrink:0}
+.side-steps p{margin:0;font-size:14px}
+.side-steps p span{color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
+/* toolbar */
+.section{padding:28px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h2{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;margin:0;letter-spacing:-.02em}
+.section-head p{margin:4px 0 0;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1;min-width:220px;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.search input{border:0;background:transparent;color:var(--ink);width:100%;padding:11px 0;font-family:inherit;font-size:15px;outline:none}
+select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 12px;font-family:inherit;font-weight:700}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cat{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.cat.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+@media(prefers-color-scheme:dark){.cat.active{background:var(--lime);color:#0E1206;border-color:var(--lime)}}
+.count{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{margin:0;font-size:16px;line-height:1.3}
+.card .meta{color:var(--muted);font-size:13px;margin:0}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-red{background:var(--red-bg);color:var(--red)} .b-soft{background:var(--surface2);color:var(--muted)} .b-accent{background:var(--accent-soft);color:var(--accent)}
+.b-src-e{background:var(--src-e-bg);color:var(--src-e-ink)} .b-src-b{background:var(--src-b-bg);color:var(--src-b-ink)}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price{font-family:'Bricolage Grotesque',sans-serif;font-size:26px}
+.price-row small{color:var(--muted);font-weight:700}
+.card .btn{width:100%}
+/* panels, forms */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.panel h3{margin:0 0 6px;font-size:19px}
+.panel p{color:var(--muted);font-size:14px}
+label{font-weight:800;font-size:13px;display:block;margin:12px 0 5px}
+.field{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:15px}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--muted)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step b.num{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;color:var(--accent)}
+.step h3{margin:6px 0 4px;font-size:16px}.step p{margin:0;color:var(--muted);font-size:14px}
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer;padding:10px 0}
+details p{color:var(--muted);margin:0 0 12px}
+.policy{background:var(--dark);color:#E7EDD8;border-radius:24px;padding:26px}
+.policy h2{color:#fff}.policy p{color:#B9C4A6}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
+/* modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(5,8,2,.62);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);color:var(--ink);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:24px}
+@media(min-width:640px){.overlay{align-items:center;padding:18px}.sheet{border-radius:22px}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--dark);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:80;display:none;max-width:92vw;text-align:center}
+#toast.show{display:block}
+/* admin */
+.admin-wrap{max-width:1180px;margin:0 auto;padding:26px 18px 40px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.admin-head h1{font-family:'Bricolage Grotesque',sans-serif;font-size:32px;margin:0;letter-spacing:-.02em}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.admin-tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.admin-tab.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+@media(prefers-color-scheme:dark){.admin-tab.active{background:var(--lime);color:#0E1206;border-color:var(--lime)}}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:900px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr}}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat-card b{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;display:block;line-height:1.1}
+.stat-card span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.admin-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.admin-row .meta{color:var(--muted);font-size:13px}
+.mini-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;min-height:32px}
+.mini-btn.danger{color:var(--red);border-color:var(--red-bg);background:var(--red-bg)}
+.pin-box{max-width:420px;margin:40px auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;text-align:center}
+.pin-box h2{margin:0 0 6px}
+.pin-box p{color:var(--muted);font-size:14px}
+.admin-note{background:var(--warn-bg);color:var(--warn);border-radius:14px;padding:12px 16px;font-size:13px;font-weight:700;margin-bottom:18px}
+</style>
+</head>
+<body>
+<header><div class="wrap header-in">
+  <a class="logo" href="#top">ZYNTRA<span>.</span></a>
+  <nav>
+    <a href="#store">Catalogue</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#admin">Admin</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero"><div class="hero-grid">
+    <div class="hero-main">
+      <h1>Every subscription you want. <em>Order direct on WhatsApp.</em></h1>
+      <p>Claude, ChatGPT, Spotify, Crunchyroll, VPNs, proxies, AI API credits and more — 115 digital products at honest prices, shown upfront on every product. Pick one, tap Order on WhatsApp, and get your key or account delivered on that same chat within 24 hours.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-lime" href="#store">Browse the catalogue ↓</a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statCount">115</b><span>Products</span></div>
+        <div><b>₹29</b><span>Prices start at</span></div>
+        <div><b>WhatsApp</b><span>Direct ordering</span></div>
+        <div><b>≤ 24 hrs</b><span>Delivery</span></div>
+      </div>
+    </div>
+    <div class="side-card">
+      <h2>Order in 3 simple steps</h2>
+      <ol class="side-steps">
+        <li><b class="num">1</b><p><b>Pick a product</b><br><span>Check the price and stock on the product card.</span></p></li>
+        <li><b class="num">2</b><p><b>Tap “Order on WhatsApp”</b><br><span>WhatsApp opens with the product name and price already written in the message.</span></p></li>
+        <li><b class="num">3</b><p><b>Confirm &amp; get delivery</b><br><span>We confirm on the chat and deliver your key / account there — within 24 hours.</span></p></li>
+      </ol>
+      <p class="hint" style="margin-top:14px">No account, no sign-up — ordering happens entirely on WhatsApp.</p>
+    </div>
+  </div></section>
+
+  <section class="section" id="store">
+    <div class="section-head"><div><h2>The Catalogue</h2><p>115 products — har product par price aur stock saaf dikhta hai. Pasand aaye to seedha WhatsApp par order karo.</p></div></div>
+    <div class="toolbar">
+      <div class="search"><input id="search" type="search" placeholder="Search Claude, Spotify, VPN, proxy…" aria-label="Search products"></div>
+      <select id="sort" aria-label="Sort products"><option value="pop">Sort: Popular</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="az">Name A–Z</option></select>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="noResults" style="display:none">No products match that search. Try a shorter word — stock refreshes often and new products are added regularly.</div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head"><div><h2>How it works</h2></div></div>
+    <div class="steps">
+      <div class="step"><b class="num">01</b><h3>Choose from the catalogue</h3><p>Browse 115 products and check the price and stock on each card.</p></div>
+      <div class="step"><b class="num">02</b><h3>Tap “Order on WhatsApp”</h3><p>WhatsApp opens with a ready-made message — product name and price already filled in. Just press send.</p></div>
+      <div class="step"><b class="num">03</b><h3>Confirm on the chat</h3><p>We confirm availability and payment details with you directly on WhatsApp. No middleman, no extra steps.</p></div>
+      <div class="step"><b class="num">04</b><h3>Delivered within 24 hours</h3><p>Your key / account / link arrives on the same WhatsApp chat — <b>within 24 hours</b> of confirming, usually much sooner.</p></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="policy">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;margin-top:0">Warranty &amp; Refund Policy</h2>
+    <p><b style="color:#fff">Warranty products:</b> If a warranty product stops working inside its warranty period, message us on WhatsApp with the product name — you get a replacement or a full refund.</p>
+    <p><b style="color:#fff">NW (No Warranty) products:</b> These are priced at rock-bottom for a reason — they are sold without warranty. They work at the time of delivery; after that, no replacement or refund applies. Buy them only if you're comfortable with that.</p>
+    <p><b style="color:#fff">Wrong delivery:</b> If we deliver the wrong product, you get the correct one or a full refund — your choice.</p>
+    <p><b style="color:#fff">Can't deliver?</b> If a product you ordered turns out to be unavailable, you get a full refund of what you paid for that order.</p>
+  </div></section>
+
+  <section class="section" id="faq">
+    <div class="section-head"><div><h2>FAQ</h2></div></div>
+    <details><summary>How do I order?</summary><p>Tap the <b>Order on WhatsApp</b> button on any product. WhatsApp opens with the product name and price already written — just send the message. We confirm availability and payment on the chat, and deliver there.</p></details>
+    <details><summary>How fast is delivery?</summary><p>Delivery is manual and verified by a human, not instant-automated. Your key / account / link arrives on your WhatsApp chat — <b>within 24 hours</b> of ordering, and most orders complete much sooner.</p></details>
+    <details><summary>How do I pay?</summary><p>Payment details are shared on the WhatsApp chat when you order — you pay there and we deliver on the same chat. Nothing is charged on this page.</p></details>
+    <details><summary>What does NW mean?</summary><p>NW = No Warranty. NW products are the cheapest tier (some start at ₹29) and work at delivery time, but carry no replacement or refund if they stop later. Products marked “Warranty” are covered for the period shown.</p></details>
+    <details><summary>A product I want is out of stock / not listed. What now?</summary><p>Stock refreshes frequently and many products can be sourced on request at the same rates — ask us on WhatsApp from any product's order button, or check back in a day or two.</p></details>
+  </section>
+</main>
+
+<div id="adminView" hidden>
+  <div class="admin-wrap">
+    <div id="adminGate">
+      <div class="pin-box">
+        <h2>🔒 Admin Panel</h2>
+        <p id="pinMsg">Owner access only. Enter your admin PIN to control the store.</p>
+        <input class="field" id="pinInput" type="password" inputmode="numeric" placeholder="Admin PIN" style="text-align:center" autocomplete="off">
+        <button class="btn btn-accent" style="width:100%;margin-top:14px" onclick="adminUnlock()">Unlock admin</button>
+        <p class="hint" id="pinHint" style="margin-top:12px"></p>
+        <p style="margin-top:10px"><a href="#store" style="font-weight:700">← Back to catalogue</a></p>
+      </div>
+    </div>
+
+    <div id="adminDash" hidden>
+      <div class="admin-head">
+        <h1>Admin Panel</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-outline" href="#store">View catalogue</a>
+          <button class="btn btn-dark" onclick="adminLock()">Lock</button>
+        </div>
+      </div>
+      <div class="admin-note">Ye panel isi browser mein kaam karta hai — products, prices aur WhatsApp number ke changes yahin save hote hain aur catalogue par turant dikhte hain. Har product ka source (Eklas / Bunny Tools) sirf yahin admin mein dikhta hai, customer ko nahi. Customer ka order seedha tumhare WhatsApp par aayega.</div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><b id="stProducts">0</b><span>Products live</span></div>
+        <div class="stat-card"><b id="stEklas">0</b><span>From Eklas</span></div>
+        <div class="stat-card"><b id="stBunny">0</b><span>From Bunny Tools</span></div>
+        <div class="stat-card"><b id="stWa">—</b><span>WhatsApp ordering</span></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="products" onclick="adminTab('products')">Products</button>
+        <button class="admin-tab" data-tab="settings" onclick="adminTab('settings')">Store Settings</button>
+        <button class="admin-tab" data-tab="data" onclick="adminTab('data')">Data</button>
+      </div>
+
+      <div id="tab-products">
+        <div class="panel" style="margin-bottom:16px">
+          <h3 style="margin-top:0">Add a new product</h3>
+          <div class="two" style="gap:10px">
+            <div><label for="npName">Product name</label><input class="field" id="npName" type="text" placeholder="e.g. Netflix Premium — 1 Month"></div>
+            <div><label for="npUsd">Supplier price (USD $)</label><input class="field" id="npUsd" type="number" min="0" step="0.01" placeholder="e.g. 1.50"></div>
+          </div>
+          <div class="two" style="gap:10px">
+            <div><label for="npCat">Category</label><select class="field" id="npCat"><option value="ai">AI API Credits</option><option value="sub" selected>Subscriptions</option><option value="vpn">VPN</option><option value="proxy">Proxy</option><option value="accounts">Accounts &amp; Emails</option></select></div>
+            <div><label for="npSource">Source (sirf admin mein dikhega)</label><select class="field" id="npSource"><option value="eklas">Eklas</option><option value="bunny" selected>Bunny Tools</option></select></div>
+          </div>
+          <div><label for="npNote">Note / warranty label</label><input class="field" id="npNote" type="text" placeholder="e.g. Full warranty · Account"></div>
+          <button class="btn btn-accent" style="margin-top:14px" onclick="adminAddProduct()">+ Add product</button>
+          <p class="hint">Selling price auto-calculates from your rate + margin in Settings. New products start in stock.</p>
+        </div>
+        <div class="toolbar"><div class="search"><input id="adminSearch" type="search" placeholder="Search products to edit…" aria-label="Search products in admin"></div></div>
+        <p class="hint" style="margin-bottom:12px">Har product ka price (USD badal kar), stock aur source (Eklas / Bunny Tools) yahin se badal sakte ho. Price aur stock catalogue par turant dikhega — source sirf yahin admin mein dikhta hai, customer ko nahi dikhta.</p>
+        <div id="adminProductList"></div>
+      </div>
+
+      <div id="tab-settings" hidden>
+        <div class="panel">
+          <h3 style="margin-top:0">Store settings</h3>
+          <label for="setWhatsapp">WhatsApp number (orders isi number par aayenge)</label>
+          <input class="field" id="setWhatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g. 98765 43210">
+          <p class="hint">10-digit mobile number daalo. Ye number page par kahin print nahi hota — sirf Order button dabane par customer ka WhatsApp isi number par khulta hai. Khali chhodne par Order button par “number abhi set nahi hai” wala message dikhega.</p>
+          <div class="two" style="gap:10px">
+            <div><label for="setRate">Rate (₹ per $1)</label><input class="field" id="setRate" type="number" min="1" step="1"></div>
+            <div><label for="setMargin">Margin (%)</label><input class="field" id="setMargin" type="number" min="0" step="1"></div>
+          </div>
+          <label for="setPin">Change admin PIN (khali chhodo = no change)</label>
+          <input class="field" id="setPin" type="password" inputmode="numeric" placeholder="New PIN (min 4 digits)" autocomplete="new-password">
+          <button class="btn btn-accent" style="margin-top:16px" onclick="adminSaveSettings()">Save settings</button>
+          <p class="hint">Rate ya margin badalne se saare product prices dobara calculate ho jayenge.</p>
+        </div>
+      </div>
+
+      <div id="tab-data" hidden>
+        <div class="panel" style="margin-bottom:14px">
+          <h3 style="margin-top:0">Export</h3>
+          <p>Catalog aur settings ka backup JSON file mein download karo.</p>
+          <button class="btn btn-dark" onclick="adminExport()">Download backup (JSON)</button>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">Reset</h3>
+          <p>Product catalog ko original 115 products par wapas le jao (admin edits hat jayenge). Settings par koi asar nahi.</p>
+          <button class="btn btn-outline" id="resetCatalogBtn" onclick="adminResetCatalog()">Reset catalog to defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <b style="color:var(--ink)">ZYNTRA.</b> — Premium subscriptions, AI credits, VPN &amp; proxies at crazy prices.<br>
+  Orders &amp; delivery: on WhatsApp, straight from the product buttons above · <a href="#admin" style="font-weight:700">Admin</a><br>
+  Prices in ₹. Stock &amp; prices can change with availability.
+</div></footer>
+
+<div class="overlay" id="infoOverlay"><div class="sheet" id="infoSheet"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+// ---------- Store settings (owner-editable in Admin) ----------
+// Owner's WhatsApp number is the default below. It is used ONLY inside the
+// wa.me order links — it is never printed anywhere on the storefront.
+var DEFAULT_WHATSAPP = '9009263743';
+function loadSettings(){ try{ var s=JSON.parse(localStorage.getItem('zyntra_settings')||'null'); if(s) return {rate:s.rate||95, margin:(typeof s.margin==='number'?s.margin:30), whatsapp:s.whatsapp||DEFAULT_WHATSAPP}; }catch(e){} return {rate:95, margin:30, whatsapp:DEFAULT_WHATSAPP}; }
+var SETTINGS = loadSettings();
+function saveSettings(){ try{ localStorage.setItem('zyntra_settings', JSON.stringify(SETTINGS)); }catch(e){} }
+function waNumber(){
+  var d=(SETTINGS.whatsapp||'').replace(/\D/g,'');
+  if(d.length===10) return '91'+d;
+  if(d.length===12 && d.indexOf('91')===0) return d;
+  return '';
+}
+
+// ---------- Pricing: USD -> INR at settings rate + margin, clean rounding, min ₹29 ----------
+function inr(usd){ var v = usd*SETTINGS.rate*(1+SETTINGS.margin/100); var r; if(v<100) r=Math.round(v/5)*5; else if(v<600) r=Math.round(v/10)*10; else r=Math.round(v/50)*50; return Math.max(29, r); }
+function fmt(n){ return '₹' + Number(n).toLocaleString('en-IN'); }
+
+// ---------- Catalog: Eklas (28) + Bunny Tools (96) merged & de-duplicated = 115 ----------
+// fields: name, usd, cat, stock, note, source ('eklas' | 'bunny')
+// cat: ai | sub | vpn | proxy | accounts ; stock: number | 'pre' | 'out'
+var P = [
+// AI API credits — Eklas
+['Claude API — 10M Credits · 1 Day',1.10,'ai',226,'Validity 1 day','eklas'],
+['Claude API — 50M Credits · 2 Days',3.11,'ai',45,'Validity 2 days','eklas'],
+['Claude API — 100M Credits · 3 Days',5.50,'ai',22,'Validity 3 days','eklas'],
+['Claude API — 500M Credits · 6 Days',19.99,'ai',4,'Validity 6 days','eklas'],
+['ChatGPT API — 10M Credits · 1 Day',1.05,'ai',242,'Validity 1 day','eklas'],
+['ChatGPT API — 50M Credits · 2 Days',2.99,'ai',48,'Validity 2 days','eklas'],
+['ChatGPT API — 100M Credits · 3 Days',5.20,'ai',24,'Validity 3 days','eklas'],
+['ChatGPT API — 500M Credits · 6 Days',18.99,'ai',5,'Validity 6 days','eklas'],
+['Full API Bundle (ChatGPT + Claude + Gemini) — 10M · 1 Day',1.25,'ai',212,'Validity 1 day','eklas'],
+['Full API Bundle (ChatGPT + Claude + Gemini) — 50M · 2 Days',3.50,'ai',42,'Validity 2 days','eklas'],
+['Full API Bundle (ChatGPT + Claude + Gemini) — 100M · 3 Days',5.99,'ai',21,'Validity 3 days','eklas'],
+['Full API Bundle (ChatGPT + Claude + Gemini) — 500M · 6 Days',21.99,'ai',4,'Validity 6 days','eklas'],
+['DeepSeek & Qwen API — 50M · 2 Days',1.99,'ai',84,'Validity 2 days','eklas'],
+['DeepSeek & Qwen API — 100M · 4 Days',3.50,'ai',42,'Validity 4 days','eklas'],
+['DeepSeek & Qwen API — 500M · 7 Days',12.99,'ai',8,'Validity 7 days','eklas'],
+['APIFY — $80 Credits',5.00,'ai',42,'Scraping credits','eklas'],
+['LTX Studio API — $75 Credits',5.00,'ai',22,'Video API credits','eklas'],
+['Muse AI — 1 Billion Tokens (NW)',0.10,'ai',999,'NW','eklas'],
+// Subscriptions — Eklas
+['ChatGPT Plus — 1 Month · 25-Day Warranty',6.99,'sub',20,'25D Warranty','eklas'],
+['ChatGPT Plus — 1 Month · Account (NW)',2.80,'sub',16,'NW','eklas'],
+['Spotify Premium — 3 Months · Redeem Link',1.00,'sub',370,'Redeem link','eklas'],
+['Crunchyroll Premium — 1 Month',0.65,'sub',485,'Activation link','eklas'],
+['Crunchyroll Premium — 1 Month (NW)',0.10,'sub',999,'NW','eklas'],
+['Duolingo Super — 12 Months',0.63,'sub',16,'Promo code','eklas'],
+['Super Duolingo — 1 Year Promo Code',1.49,'sub',425,'Promo code','eklas'],
+['Adobe Express Premium — 12 Months',0.15,'sub',999,'NW','eklas'],
+['Adobe Express — 1 Year Activation Coupon',1.00,'sub',123,'Coupon','eklas'],
+['Adobe Express Premium — 6 Months Promo Link',0.80,'sub',192,'Promo link','eklas'],
+// Subscriptions — Bunny Tools
+['ElevenLabs Creator — 1 Month (NW)',6.00,'sub',5,'NW','bunny'],
+['ElevenLabs Creator — 3 Months',5.70,'sub',238,'Full warranty','bunny'],
+['ElevenLabs — 100K Credits · 1 Month FW',2.00,'sub',30,'Full warranty','bunny'],
+['ElevenLabs — 500K Credits · 1 Month FW',5.00,'sub',5,'Full warranty','bunny'],
+['ElevenLabs — 1M Credits · 1 Month FW',9.50,'sub',6,'Full warranty','bunny'],
+['Eleven Reader Ultra Coupon — 12 Months',1.25,'sub',17,'Coupon','bunny'],
+['CapCut Pro — 1 Month',2.98,'sub',999,'Account','bunny'],
+['CapCut Teams Plan — 30 Days · 500 Credits',1.20,'sub',1,'Teams plan','bunny'],
+['Amazon Prime Video — 6 Months',1.98,'sub',54,'Account','bunny'],
+['Amazon Prime Video — 1 Month',0.80,'sub',54,'Account','bunny'],
+['Apple Music — 5 Months (NW)',0.30,'sub',575,'NW','bunny'],
+['Apple TV — 30 Days · Full Account',1.50,'sub',14,'Full account','bunny'],
+['HBO Max Standard — 30 Days · Full Account',1.80,'sub','pre','Full account','bunny'],
+['MUBI — 30 Days · Full Account',1.50,'sub',2,'Full account','bunny'],
+['MLB — 30 Days · Full Account',2.50,'sub',2,'Full account','bunny'],
+['YouTube Premium — 1 Month · No Card',1.60,'sub','out','Direct link','bunny'],
+['Google AI Plus — 12 Months (CDK Key)',0.60,'sub','pre','CDK activation','bunny'],
+['Google AI Plus — 6 Months · No Card',0.75,'sub','out','No card needed','bunny'],
+['Gemini Plus — 12 Months · Offer Link',1.10,'sub','pre','Offer link','bunny'],
+['Gemini Plus — 6 Months Link · No Card',1.07,'sub','pre','No card needed','bunny'],
+['Gemini Pro — 3 Months CDK · No Card',3.00,'sub',2,'CDK','bunny'],
+['Google Veo 3 Ultra — 30 Days',7.00,'sub',3,'Ultra plan','bunny'],
+['Notion Business — 3 Months',0.60,'sub',250,'Coupon','bunny'],
+['Notion Plus — 12 Months · Account',2.80,'sub',9,'Account','bunny'],
+['Framer Pro — 12 Months',15.00,'sub',126,'Pro plan','bunny'],
+['Meshy Pro — 1 Month · 1000 Credits',2.50,'sub',1,'3D AI','bunny'],
+['PixVerse Pro — 1 Month',5.00,'sub',19,'Video AI','bunny'],
+['Picsart Pro — 6 Months',4.50,'sub',88,'Pro plan','bunny'],
+['Miro — 3 Months',3.00,'sub',51,'Team plan','bunny'],
+['Udemy Personal Plan — 1 Month',1.23,'sub',30,'Personal plan','bunny'],
+['Udemy Personal Account — 1 Month · Private',0.80,'sub',22,'Private account','bunny'],
+['Headspace — 4 Months',0.25,'sub',182,'Account','bunny'],
+['Wonder Platform — 2 Months',0.50,'sub',289,'Account','bunny'],
+['LinkedIn Career — 3 Months',0.25,'sub',999,'Activation','bunny'],
+['Microsoft 365 Enterprise — Account',1.00,'sub',7,'Account delivery','bunny'],
+['Office 365 Family — 12 Months (Slot)',6.00,'sub',99,'Family slot','bunny'],
+['Microsoft Office 365 Plus — 1 Year',1.00,'sub','out','Account','bunny'],
+['Zoom Pro — 28 Days',2.87,'sub',16,'Pro plan','bunny'],
+['Figma Pro — Edu Account',3.99,'sub',8,'Edu account','bunny'],
+['JetBrains Edu — 12 Months',2.99,'sub',6,'Edu licence','bunny'],
+['Coursera Premium — 12 Months (NW)',3.10,'sub',11,'NW','bunny'],
+['iLovePDF Premium — 1 Year Account',0.92,'sub',17,'Account','bunny'],
+['Alight Motion Premium — 12 Months (NW)',0.96,'sub',10,'NW','bunny'],
+['Replit Core — 1 Month · $20 Credits',2.30,'sub',9,'Core plan','bunny'],
+['Lovable AI Pro — 105 Credits · Account',5.00,'sub','out','Account','bunny'],
+['Autodesk Admin Panel — 3000 Invites · 3 Years',10.99,'sub',8,'Admin panel','bunny'],
+['GitHub Student Developer Pack — 2 Years',10.50,'sub',9,'Student pack','bunny'],
+['Windows 10/11 Pro — Genuine Activation Key',1.99,'sub',291,'Lifetime key','bunny'],
+['Wispr Flow Pro — 2 Months · Offer Link',0.50,'sub',11,'Offer link','bunny'],
+// VPN — Bunny Tools
+['NordVPN — 30 Days',2.91,'vpn',94,'Account','bunny'],
+['NordVPN — 7 Days',0.28,'vpn',80,'Account','bunny'],
+['NordVPN — 3 Months',2.50,'vpn','out','Account','bunny'],
+['Surfshark VPN — 7 Days',0.28,'vpn',41,'Account','bunny'],
+['Surfshark VPN — 2 Months Coupon',1.80,'vpn',16,'Coupon','bunny'],
+['Surfshark VPN — 2 Months Ready Account',3.50,'vpn',15,'Ready account','bunny'],
+['ExpressVPN — 3 Days',0.20,'vpn',3,'Account','bunny'],
+['Proton VPN — 14 Days',0.71,'vpn',37,'Account','bunny'],
+['Proton VPN — 30 Days',0.93,'vpn',6,'Account','bunny'],
+['Proton VPN — 1 Month',1.80,'vpn',1,'Account','bunny'],
+['CyberGhost VPN — 3 Days',0.21,'vpn',98,'Account','bunny'],
+['HMA VPN — 7 Days',0.28,'vpn',38,'Account','bunny'],
+['Hotspot Shield — 7 Days',0.28,'vpn',53,'Account','bunny'],
+['PIA VPN — 7 Days',0.28,'vpn',78,'Account','bunny'],
+['IPVanish — 7 Days',0.28,'vpn',31,'Account','bunny'],
+['Bitdefender VPN — 7 Days',0.43,'vpn',64,'Account','bunny'],
+['Turbo VPN — 7 Days',0.43,'vpn',68,'Account','bunny'],
+// Proxy — Bunny Tools
+['711 Proxy — 100 MB',0.15,'proxy',92,'Residential','bunny'],
+['711 Proxy — 200 MB',0.26,'proxy',88,'Residential','bunny'],
+['711 Proxy — 500 MB',0.67,'proxy',48,'Residential','bunny'],
+['711 Proxy — 1 GB',1.29,'proxy','pre','Residential','bunny'],
+['Rapid Proxy — 100 MB',0.21,'proxy',50,'Residential','bunny'],
+['Rapid Proxy — 200 MB',0.40,'proxy',13,'Residential','bunny'],
+['Rapid Proxy — 1 GB',1.84,'proxy',74,'Residential','bunny'],
+['Rapid Proxy — 30 Days',1.84,'proxy',33,'30 days','bunny'],
+['9 Proxy — 100 MB',0.18,'proxy',37,'Residential','bunny'],
+['9 Proxy — 200 MB',0.36,'proxy',37,'Residential','bunny'],
+['9 Proxy — 500 MB',0.98,'proxy',2,'Residential','bunny'],
+['9 Proxy — 1 GB',1.81,'proxy',89,'Residential','bunny'],
+['9 Proxy — 30 Days',1.99,'proxy',16,'30 days','bunny'],
+['Proxy H143 — 1 GB',1.16,'proxy',20,'CD key','bunny'],
+['Cli Proxy — 1 GB CD Key',1.51,'proxy',10,'CD key','bunny'],
+['Loki Proxy — 1 GB / CD Key',1.28,'proxy',6,'CD key','bunny'],
+// Accounts & emails — Bunny Tools
+['Hotmail Email — Good Quality',0.03,'accounts',4437,'Fresh account','bunny'],
+['Outlook Email — Good Quality',0.03,'accounts',128,'Fresh account','bunny'],
+['Gmail Accounts — High Quality',1.20,'accounts','pre','High quality','bunny'],
+['GitHub Account — 1 Month+ Old',1.20,'accounts',13,'Aged account','bunny'],
+['Muse AI Account — 1 Billion Tokens',0.50,'accounts',181,'Full account','bunny'],
+];
+function catalogFromP(){ return P.map(function(r,i){ return {id:i, name:r[0], usd:r[1], price:inr(r[1]), cat:r[2], stock:r[3], note:r[4], source:r[5]||'bunny', nw:/NW/.test(r[0])||/NW/.test(r[4]||'')}; }); }
+var products = catalogFromP();
+// Owner edits from the Admin panel (same browser) override the built-in catalog.
+(function(){ try{ var saved=JSON.parse(localStorage.getItem('zyntra_catalog')||'null'); if(saved && saved.length){ products = saved.map(function(p,i){ p.id=i; if(typeof p.price!=='number') p.price=inr(p.usd||0); if(p.source!=='eklas' && p.source!=='bunny') p.source = i<28 ? 'eklas' : 'bunny'; return p; }); } }catch(e){} })();
+document.getElementById('statCount').textContent = products.length;
+function saveCatalog(){ try{ localStorage.setItem('zyntra_catalog', JSON.stringify(products)); }catch(e){} }
+
+var CATS = [['all','All Products'],['ai','AI API Credits'],['sub','Subscriptions'],['vpn','VPN'],['proxy','Proxy'],['accounts','Accounts & Emails']];
+var CATNAME = {ai:'AI API Credits', sub:'Subscriptions', vpn:'VPN', proxy:'Proxy', accounts:'Accounts & Emails'};
+var SRCNAME = {eklas:'Eklas', bunny:'Bunny Tools'};
+var activeCat='all';
+
+// ---------- Render ----------
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function stockBadge(p){
+  if(p.stock==='out') return '<span class="badge b-red">Out of stock</span>';
+  if(p.stock==='pre') return '<span class="badge b-warn">Pre-order</span>';
+  if(typeof p.stock==='number' && p.stock<=5) return '<span class="badge b-warn">Only '+p.stock+' left</span>';
+  return '<span class="badge b-ok">In stock</span>';
+}
+function renderCats(){
+  document.getElementById('cats').innerHTML = CATS.map(function(c){
+    var n = c[0]==='all' ? products.length : products.filter(function(p){return p.cat===c[0]}).length;
+    return '<button class="cat'+(activeCat===c[0]?' active':'')+'" data-cat="'+c[0]+'">'+c[1]+' · '+n+'</button>';
+  }).join('');
+  var btns=document.querySelectorAll('.cat');
+  for(var i=0;i<btns.length;i++) btns[i].onclick=function(){ activeCat=this.getAttribute('data-cat'); render(); };
+}
+function render(){
+  renderCats();
+  var q=(document.getElementById('search').value||'').toLowerCase().trim();
+  var sort=document.getElementById('sort').value;
+  var list=products.filter(function(p){ return (activeCat==='all'||p.cat===activeCat) && (!q || p.name.toLowerCase().indexOf(q)>-1); });
+  if(sort==='low') list.sort(function(a,b){return a.price-b.price});
+  else if(sort==='high') list.sort(function(a,b){return b.price-a.price});
+  else if(sort==='az') list.sort(function(a,b){return a.name.localeCompare(b.name)});
+  else list.sort(function(a,b){ return (a.stock==='out')-(b.stock==='out') || a.price-b.price; });
+  document.getElementById('count').textContent = 'Showing '+list.length+' of '+products.length+' products';
+  document.getElementById('noResults').style.display = list.length? 'none':'block';
+  document.getElementById('grid').innerHTML = list.map(function(p){
+    var out = p.stock==='out';
+    return '<article class="card"><div class="card-top"><h3>'+esc(p.name)+'</h3></div>'
+      + '<p class="meta">'+CATNAME[p.cat]+(p.note?' · '+esc(p.note):'')+'</p>'
+      + '<div class="badges">'+stockBadge(p)+(p.nw?'<span class="badge b-warn">No Warranty</span>':'<span class="badge b-accent">Warranty</span>')+'<span class="badge b-soft">WhatsApp delivery · ≤24h</span></div>'
+      + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span></div>'
+      + '<button class="btn '+(out?'btn-outline':'btn-wa')+'" '+(out?'disabled':'')+' onclick="orderProduct('+p.id+')">'+(out?'Out of stock':'Order on WhatsApp — '+fmt(p.price))+'</button></article>';
+  }).join('');
+}
+
+// ---------- Actions ----------
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.className='show'; setTimeout(function(){t.className=''},3200); }
+function closeInfo(){ document.getElementById('infoOverlay').className='overlay'; }
+function orderProduct(id){
+  var p=products[id]; if(!p) return;
+  var num=waNumber();
+  if(!num){
+    document.getElementById('infoSheet').innerHTML='<h2 style="margin-top:0">WhatsApp ordering abhi set nahi hai</h2>'
+      +'<p><b>'+esc(p.name)+'</b> — '+fmt(p.price)+'</p>'
+      +'<p>Store ke owner ne abhi apna WhatsApp number set nahi kiya hai, isliye order button abhi kisi number par nahi jata. Number set hote hi har product ka Order button seedha WhatsApp par khulega, product ka naam aur price message mein pehle se likha hoga.</p>'
+      +'<p class="hint">Catalogue aur prices browse karne ke liye ready hain — thodi der mein dobara check karo.</p>'
+      +'<button class="btn btn-accent" onclick="closeInfo()">Theek hai</button>';
+    document.getElementById('infoOverlay').className='overlay open';
+    return;
+  }
+  var msg='Hi! I want to order this product from the Zyntra catalogue:\n\nProduct: '+p.name+'\nPrice: '+fmt(p.price)+'\nSource: '+SRCNAME[p.source]+'\n\nPlease confirm availability.';
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+document.getElementById('infoOverlay').addEventListener('click', function(e){ if(e.target===this) closeInfo(); });
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('sort').addEventListener('change', render);
+
+// ---------- Admin panel (#admin) ----------
+var adminAuthed = false;
+function getPin(){ try{ return localStorage.getItem('zyntra_admin_pin')||''; }catch(e){ return ''; } }
+function setPin(p){ try{ localStorage.setItem('zyntra_admin_pin', p); }catch(e){} }
+function checkRoute(){
+  var isAdmin = (location.hash||'').replace('#','').split('?')[0]==='admin';
+  document.getElementById('adminView').hidden = !isAdmin;
+  document.querySelector('main').style.display = isAdmin ? 'none' : '';
+  document.querySelector('footer').style.display = isAdmin ? 'none' : '';
+  if(isAdmin){
+    window.scrollTo(0,0);
+    var has = !!getPin();
+    document.getElementById('pinMsg').textContent = has ? 'Owner access only. Enter your admin PIN to control the store.' : 'Pehli baar setup: apna admin PIN banao (min 4 characters). Ye PIN isi browser mein save hoga.';
+    document.getElementById('pinHint').textContent = has ? '' : 'PIN yaad rakhna — bhool gaye to browser data clear karke dobara setup karna padega.';
+    document.getElementById('adminGate').style.display = adminAuthed ? 'none' : '';
+    document.getElementById('adminDash').hidden = !adminAuthed;
+    if(adminAuthed) renderAdmin();
+  }
+}
+window.addEventListener('hashchange', checkRoute);
+function adminUnlock(){
+  var v=document.getElementById('pinInput').value.trim();
+  var saved=getPin();
+  if(!saved){
+    if(v.length<4){ toast('PIN kam se kam 4 characters ka rakho.'); return; }
+    setPin(v); adminAuthed=true; toast('✅ Admin PIN set ho gaya. Welcome, owner!');
+  } else {
+    if(v!==saved){ toast('Galat PIN — dobara try karo.'); document.getElementById('pinInput').value=''; return; }
+    adminAuthed=true; toast('Welcome back, owner!');
+  }
+  document.getElementById('pinInput').value='';
+  checkRoute();
+}
+function adminLock(){ adminAuthed=false; checkRoute(); }
+function adminTab(name){
+  var tabs=['products','settings','data'];
+  for(var i=0;i<tabs.length;i++) document.getElementById('tab-'+tabs[i]).hidden = tabs[i]!==name;
+  var btns=document.querySelectorAll('.admin-tab');
+  for(var j=0;j<btns.length;j++) btns[j].className='admin-tab'+(btns[j].getAttribute('data-tab')===name?' active':'');
+  if(name==='settings'){
+    document.getElementById('setWhatsapp').value=SETTINGS.whatsapp;
+    document.getElementById('setRate').value=SETTINGS.rate;
+    document.getElementById('setMargin').value=SETTINGS.margin;
+    document.getElementById('setPin').value='';
+  }
+}
+function renderAdmin(){
+  document.getElementById('stProducts').textContent=products.length;
+  document.getElementById('stEklas').textContent=products.filter(function(p){return p.source==='eklas'}).length;
+  document.getElementById('stBunny').textContent=products.filter(function(p){return p.source==='bunny'}).length;
+  document.getElementById('stWa').textContent=waNumber() ? 'Live' : 'Not set';
+  renderAdminProducts();
+}
+var renamingId=-1, pendingDeleteId=-1;
+function renderAdminProducts(){
+  var q=(document.getElementById('adminSearch').value||'').toLowerCase().trim();
+  var list=products.filter(function(p){ return !q || p.name.toLowerCase().indexOf(q)>-1; });
+  var el=document.getElementById('adminProductList');
+  if(!list.length){ el.innerHTML='<div class="empty">No products match.</div>'; return; }
+  el.innerHTML=list.map(function(p){
+    var stockVal = p.stock==='out' ? 'out' : (p.stock==='pre' ? 'pre' : String(p.stock));
+    var nameHtml = renamingId===p.id
+      ? '<input class="field" id="renameInput" type="text" value="'+esc(p.name)+'">'
+      : '<b>'+esc(p.name)+'</b>';
+    var renameBtn = renamingId===p.id
+      ? '<button class="mini-btn" onclick="adminSaveRename('+p.id+')">Save name</button><button class="mini-btn" onclick="renamingId=-1;renderAdminProducts()">Cancel</button>'
+      : '<button class="mini-btn" onclick="renamingId='+p.id+';pendingDeleteId=-1;renderAdminProducts()">Rename</button>';
+    var deleteBtn = pendingDeleteId===p.id
+      ? '<button class="mini-btn danger" onclick="adminDeleteProduct('+p.id+')">Confirm delete?</button>'
+      : '<button class="mini-btn danger" onclick="pendingDeleteId='+p.id+';renamingId=-1;renderAdminProducts()">Delete</button>';
+    return '<div class="admin-row"><div style="flex:1;min-width:220px">'+nameHtml+'<br><span class="meta">'+CATNAME[p.cat]+' · Source: <b>'+SRCNAME[p.source]+'</b> · Supplier $'+Number(p.usd).toFixed(2)+' · Selling '+fmt(p.price)+(p.nw?' · NW':' · Warranty')+'</span></div>'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'
+      +'<input class="field" style="width:110px" type="number" min="0" step="0.01" value="'+p.usd+'" title="Supplier price USD" onchange="adminSetUsd('+p.id+',this.value)">'
+      +'<select class="field" style="width:130px" title="Source" onchange="adminSetSource('+p.id+',this.value)">'
+      +'<option value="eklas"'+(p.source==='eklas'?' selected':'')+'>Eklas</option>'
+      +'<option value="bunny"'+(p.source==='bunny'?' selected':'')+'>Bunny Tools</option></select>'
+      +'<select class="field" style="width:130px" title="Stock" onchange="adminSetStock('+p.id+',this.value)">'
+      +'<option value="999"'+(stockVal==='999'?' selected':'')+'>In stock</option>'
+      +'<option value="5"'+(stockVal==='5'?' selected':'')+'>Only 5 left</option>'
+      +'<option value="pre"'+(stockVal==='pre'?' selected':'')+'>Pre-order</option>'
+      +'<option value="out"'+(stockVal==='out'?' selected':'')+'>Out of stock</option></select>'
+      + renameBtn
+      + deleteBtn
+      +'</div></div>';
+  }).join('');
+}
+function adminSetUsd(id,v){
+  var p=products[id]; var usd=parseFloat(v);
+  if(isNaN(usd)||usd<0){ toast('Valid USD price daalo.'); renderAdminProducts(); return; }
+  p.usd=usd; p.price=inr(usd); saveCatalog(); render(); renderAdmin();
+  toast('Price updated: '+p.name+' → '+fmt(p.price));
+}
+function adminSetSource(id,v){
+  var p=products[id];
+  p.source = (v==='eklas') ? 'eklas' : 'bunny';
+  saveCatalog(); render(); renderAdmin();
+  toast('Source updated: '+p.name+' → '+SRCNAME[p.source]);
+}
+function adminSetStock(id,v){
+  var p=products[id];
+  p.stock = (v==='out'||v==='pre') ? v : parseInt(v,10);
+  saveCatalog(); render(); renderAdmin();
+  toast('Stock updated: '+p.name);
+}
+function adminSaveRename(id){
+  var p=products[id];
+  var inp=document.getElementById('renameInput');
+  var name=inp?inp.value.trim():'';
+  if(!name){ toast('Naam khali nahi ho sakta.'); return; }
+  p.name=name; p.nw=/NW/.test(name)||/NW/.test(p.note||'');
+  renamingId=-1;
+  saveCatalog(); render(); renderAdmin();
+  toast('Renamed to: '+name);
+}
+function adminDeleteProduct(id){
+  var p=products[id];
+  products.splice(id,1);
+  products.forEach(function(x,i){ x.id=i; });
+  pendingDeleteId=-1; renamingId=-1;
+  saveCatalog(); render(); renderAdmin();
+  toast('Product deleted: '+(p?p.name:''));
+}
+function adminAddProduct(){
+  var name=document.getElementById('npName').value.trim();
+  var usd=parseFloat(document.getElementById('npUsd').value);
+  var cat=document.getElementById('npCat').value;
+  var source=document.getElementById('npSource').value;
+  var note=document.getElementById('npNote').value.trim()||'Account';
+  if(!name){ toast('Product name daalo.'); return; }
+  if(isNaN(usd)||usd<0){ toast('Supplier USD price daalo.'); return; }
+  products.unshift({id:0, name:name, usd:usd, price:inr(usd), cat:cat, stock:999, note:note, source:(source==='eklas'?'eklas':'bunny'), nw:/NW/.test(name)||/NW/.test(note)});
+  products.forEach(function(x,i){ x.id=i; });
+  saveCatalog(); render(); renderAdmin();
+  document.getElementById('npName').value=''; document.getElementById('npUsd').value=''; document.getElementById('npNote').value='';
+  toast('✅ Product added: '+name+' — '+fmt(inr(usd)));
+}
+function adminSaveSettings(){
+  var waRaw=document.getElementById('setWhatsapp').value.trim();
+  var waDigits=waRaw.replace(/\D/g,'');
+  var rate=parseInt(document.getElementById('setRate').value,10);
+  var margin=parseInt(document.getElementById('setMargin').value,10);
+  var newPin=document.getElementById('setPin').value.trim();
+  if(waDigits && !(waDigits.length===10 || (waDigits.length===12 && waDigits.indexOf('91')===0))){ toast('WhatsApp number sahi daalo — 10-digit mobile number (ya 91 ke saath 12-digit), ya khali chhodo.'); return; }
+  if(!rate||rate<1){ toast('Valid rate daalo.'); return; }
+  if(isNaN(margin)||margin<0){ toast('Valid margin daalo.'); return; }
+  if(newPin && newPin.length<4){ toast('Naya PIN kam se kam 4 characters ka rakho.'); return; }
+  SETTINGS.whatsapp=waDigits; SETTINGS.rate=rate; SETTINGS.margin=margin;
+  saveSettings();
+  products.forEach(function(p){ p.price=inr(p.usd||0); });
+  saveCatalog();
+  if(newPin) setPin(newPin);
+  render(); renderAdmin();
+  toast('✅ Settings saved — prices recalculated at ₹'+rate+' = $1 + '+margin+'% margin.'+(waDigits?' WhatsApp ordering live hai.':' WhatsApp number abhi set nahi hai.'));
+}
+function adminExport(){
+  var data={exportedAt:new Date().toISOString(), settings:SETTINGS, products:products};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='zyntra-backup.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+  toast('Backup downloaded.');
+}
+var resetArmed=false;
+function adminResetCatalog(){
+  var btn=document.getElementById('resetCatalogBtn');
+  if(!resetArmed){ resetArmed=true; if(btn) btn.textContent='Pakka? Dobara click karo — admin edits hat jayenge'; setTimeout(function(){ resetArmed=false; if(btn) btn.textContent='Reset catalog to defaults'; },4000); return; }
+  resetArmed=false; if(btn) btn.textContent='Reset catalog to defaults';
+  try{ localStorage.removeItem('zyntra_catalog'); }catch(e){}
+  products = catalogFromP();
+  document.getElementById('statCount').textContent=products.length;
+  render(); renderAdmin();
+  toast('Catalog reset to defaults.');
+}
+document.getElementById('adminSearch').addEventListener('input', renderAdminProducts);
+document.getElementById('pinInput').addEventListener('keydown', function(e){ if(e.key==='Enter') adminUnlock(); });
+
+render();
+checkRoute();
+</script>
+</body>
+</html>
